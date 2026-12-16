@@ -1,4 +1,4 @@
-plugins { id 'com.android.application' }
+apply plugin: 'com.android.application'
 android {
   namespace 'com.hitkill.outlast'
   compileSdk 34
@@ -10,4 +10,5 @@ android {
     versionName '0.1.0'
   }
   buildTypes { release { minifyEnabled false } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
