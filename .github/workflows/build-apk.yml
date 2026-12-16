@@ -12,15 +12,12 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
       - name: Build APK
-        run: |
-          chmod +x setup.sh run-android.sh
-          bash setup.sh || true
-          ls -lh
+        run: ./gradlew assembleDebug --stacktrace
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: outlast-android-apk
-          path: |
-            **/*.apk
-            *.sh
+          path: app/build/outputs/apk/debug/app-debug.apk
