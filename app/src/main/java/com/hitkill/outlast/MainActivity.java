@@ -35,7 +35,7 @@ public class MainActivity extends Activity {
       if (folderUri == null) {
         Toast.makeText(this, "Selecione a pasta primeiro!", Toast.LENGTH_LONG).show();
       } else {
-        Toast.makeText(this, "Iniciando com pasta: " + folderUri.getLastPathSegment(), Toast.LENGTH_SHORT).show();
+        startActivity(new Intent(MainActivity.this, GameActivity.class));
       }
     });
     l.addView(t); l.addView(btnSelect); l.addView(btnPlay);
