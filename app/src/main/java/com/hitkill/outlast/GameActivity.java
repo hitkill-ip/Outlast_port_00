@@ -3,7 +3,6 @@ import android.app.Activity;
 import android.graphics.*;
 import android.os.Bundle;
 import android.view.*;
-import android.widget.*;
 public class GameActivity extends Activity {
   GameView view;
   @Override protected void onCreate(Bundle b) {
@@ -30,12 +29,10 @@ public class GameActivity extends Activity {
         Canvas c = getHolder().lockCanvas();
         if (c != null) {
           c.drawColor(Color.BLACK);
-          // corredor - 3 linhas de perspectiva, barato pra GPU
           p.setColor(Color.rgb(30,30,30)); p.setStrokeWidth(4);
           c.drawLine(getWidth()/2, getHeight()/2, 0, getHeight(), p);
           c.drawLine(getWidth()/2, getHeight()/2, getWidth(), getHeight(), p);
           c.drawLine(0, getHeight()/2, getWidth(), getHeight()/2, p);
-          // lanterna / visao noturna
           if (light) {
             p.setColor(Color.argb(60, 180, 255, 180));
             c.drawCircle(getWidth()/2 + px, getHeight()/2 + py, 320, p);
@@ -43,7 +40,7 @@ public class GameActivity extends Activity {
           p.setColor(Color.WHITE); p.setTextSize(42);
           c.drawText("BATERIA: " + (int)bat + "%", 30, 60, p);
           c.drawText("TOQUE: Lanterna | ARRASTA: Andar", 30, getHeight()-40, p);
-          if (bat <= 0) { p.setColor(Color.RED); c.drawText("BATERIA ACABOU - ACHE UMA PILHA", 30, 140, p); }
+          if (bat <= 0) { p.setColor(Color.RED); c.drawText("BATERIA ACABOU", 30, 140, p); }
           getHolder().unlockCanvasAndPost(c);
         }
         try { Thread.sleep(33); } catch (Exception e) {}
@@ -60,10 +57,6 @@ public class GameActivity extends Activity {
       return true;
     }
     @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); t = new Thread(this); t.start(); }
-    @Override protected
-
-
-
-
-}
+    @Override protected void onDetachedFromWindow() { run = false; super.onDetachedFromWindow(); }
+  }
 }
