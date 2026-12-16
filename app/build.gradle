@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.hitkill.outlast'
+  compileSdk 34
+  defaultConfig {
+    applicationId 'com.hitkill.outlast'
+    minSdk 26
+    targetSdk 34
+    versionCode 1
+    versionName '0.1.0'
+  }
+  buildTypes { release { minifyEnabled false } }
+}
